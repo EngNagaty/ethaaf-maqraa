@@ -57,6 +57,7 @@ svg.i{width:20px;height:20px;stroke:currentColor;fill:none;stroke-width:1.8;stro
 .st{display:flex;flex-direction:column;gap:8px;padding:14px;text-align:start;width:100%}
 .st .nm{font-size:16.5px;font-weight:800}
 .st .sub{font-size:13px;color:var(--ink2);margin-top:-6px}
+.mx{display:flex;flex-direction:column;gap:6px}.al{width:46px;flex-shrink:0}
 .att{display:flex;align-items:center;gap:8px;font-size:12.5px;color:var(--ink2)}
 .bar{flex:1;max-width:150px;height:6px;border-radius:3px;background:#EAE8DF;overflow:hidden}.bar i{display:block;height:100%;border-radius:3px;background:var(--exO)}
 .att b{color:var(--ink);font-size:13px}
@@ -193,7 +194,7 @@ const tagsOf=s=>[s.fin?`<span class="s s-fin">${I.award}مرشح للختامي<
 const HK=()=>S.one?['a']:S.many?['a','b','c','d','e']:['a','b'];
 const ALL=()=>STU.filter(s=>HK().includes(s.h)&&(!s.x||S.many));
 const sub=(s,g)=>`${g?'':H[s.h].n+' · '}${H[s.h].rw} · المستوى ${s.lv}`;
-const cardOf=(s,g)=>`<button class="card st" data-act="open" data-v="${s.id}"><span class="row" style="width:100%"><span class="nm">${s.n}</span><span class="chev">${I.chev}</span></span><span class="sub">${sub(s,g)}</span><span class="att">الحضور<span class="bar"><i style="width:${s.att}%"></i></span><b class="ltr">${s.att}%</b></span>${tagsOf(s)?`<span class="tags">${tagsOf(s)}</span>`:''}</button>`;
+const cardOf=(s,g)=>`<button class="card st" data-act="open" data-v="${s.id}"><span class="row" style="width:100%"><span class="nm">${s.n}</span><span class="chev">${I.chev}</span></span><span class="sub">${sub(s,g)}</span><span class="mx"><span class="att"><span class="al">الحضور</span><span class="bar"><i style="width:${s.att}%"></i></span><b class="ltr">${s.att}%</b></span><span class="att"><span class="al">الإنجاز</span><span class="bar"><i style="width:${Math.min(s.plan,100)}%;background:var(--gold)"></i></span><b class="ltr">${s.plan}%</b></span></span>${tagsOf(s)?`<span class="tags">${tagsOf(s)}</span>`:''}</button>`;
 const nH=n=>n===2?'حلقتان':n<11?n+' حلقات':n+' حلقة';
 const nS=n=>n===1?'طالب واحد':n===2?'طالبان':n<11?n+' طلاب':n+' طالبًا';
 function students(){
