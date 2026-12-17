@@ -65,7 +65,7 @@ svg.i{width:20px;height:20px;stroke:currentColor;fill:none;stroke-width:1.8;stro
 .s svg{width:14px;height:14px;stroke-width:2.2}
 .s-fin{background:var(--info);color:var(--infoT)}.s-req{background:#FFF1DC;color:#8A4B0A}.s-drop{background:var(--err);color:var(--errT)}
 .chev{color:#A8A697;margin-inline-start:auto}
-.tab{flex-shrink:0;background:var(--exD);display:grid;grid-template-columns:repeat(5,minmax(0,1fr));padding:8px 6px 28px;gap:2px}
+.tab{flex-shrink:0;background:var(--exD);display:grid;grid-template-columns:repeat(4,minmax(0,1fr));padding:8px 6px 28px;gap:2px}
 .tab span{display:flex;flex-direction:column;align-items:center;gap:3px;font-size:11.5px;font-weight:700;color:#D9DBC8;padding:6px 2px;border-radius:12px;min-height:50px}
 .tab span.on{background:var(--beige);color:var(--exD)}
 .sk{background:linear-gradient(90deg,#ECEBE5 0,#F6F5F1 50%,#ECEBE5 100%);background-size:200% 100%;animation:sh 1.2s linear infinite;border-radius:16px}
@@ -188,7 +188,7 @@ const STU=[
 const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 let S={};
 const sb='<div class="sb"><span>9:41</span><span>●●● 82%</span></div>';
-const tabbar=a=>`<nav class="tab" aria-label="التنقل">${[['الرئيسية','home',''],['طلابي','users','stu'],['المحادثات','chat',''],['الإشعارات','bell',''],['حسابي','user','']].map(([l,i,k])=>`<span class="${k===a?'on':''}" ${k?`data-act="go" data-v="${k}" role="button" tabindex="0"`:''}>${I[i]}${l}</span>`).join('')}</nav>`;
+const tabbar=a=>`<nav class="tab" aria-label="التنقل">${[['الرئيسية','home',''],['طلابي','users','stu'],['المحادثات','chat',''],['حسابي','user','']].map(([l,i,k])=>`<span class="${k===a?'on':''}" ${k?`data-act="go" data-v="${k}" role="button" tabindex="0"`:''}>${I[i]}${l}</span>`).join('')}</nav>`;
 const tagsOf=s=>[s.fin?`<span class="s s-fin">${I.award}مرشح للختامي</span>`:'',s.req?`<span class="s s-req">${I.clip}طلب غياب مفتوح</span>`:'',s.drop?`<span class="s s-drop">${I.alert}منقطع</span>`:''].join('');
 const HK=()=>S.one?['a']:S.many?['a','b','c','d','e']:['a','b'];
 const ALL=()=>STU.filter(s=>HK().includes(s.h)&&(!s.x||S.many));
@@ -265,7 +265,7 @@ function profile(){
   const RQ=s.req?[['o','الأحد 20 – الاثنين 21 ديسمبر 2026','سفر مع العائلة','11 رجب – 12 رجب 1448',1]]:[];
   RQ.push(['ok','الثلاثاء 15 ديسمبر 2026','ظرف عائلي','6 رجب 1448',1],['no','الثلاثاء 8 ديسمبر 2026','موعد شخصي · سبب الرفض: الطلب أُرسل بعد بدء الحلقة','27 جمادى الآخرة 1448',0]);
   body=`<div class="card donut"><div class="dn" style="background:conic-gradient(${grad})" role="img" aria-label="نسبة الحضور ${s.att}%"><div><span><b class="ltr">${s.att}%</b><small>حضور</small></span></div></div><div class="lg">${c.map(([n,v,col])=>`<div><i style="background:${col}"></i>${n}<b>${v}</b></div>`).join('')}</div></div>
-  <p class="note">من ${T} حلقة منذ التسكين · النسبة = (حاضر + متأخر) ÷ أيام الحلقة</p>
+  <p class="note">من ${T} حلقة منذ التسكين</p>
   <div class="sec">سجل الحضور</div><div class="card">${HIST.map(([g,k,a])=>`<div class="ar"><div><b>${wd[k]} ${hj(g)} 1448</b><small>${g} ديسمبر 2026</small></div><span class="a a-${a}">${AL[a]}</span></div>`).join('')}</div>
   <div class="sec">طلبات الغياب</div><div class="card">${RQ.map(([st,per,why,hp])=>`<div class="rq"><div class="row between"><b>${hp}</b><span class="a r-${st}">${{o:'مفتوح',ok:'مقبول',no:'مرفوض'}[st]}</span></div><small style="color:var(--ink3)">${per}</small><span class="why">${why}</span></div>`).join('')}</div>`;}
  }
