@@ -178,6 +178,16 @@ button.cd b{background:var(--c);color:#fff}button.cd.sel b{box-shadow:0 0 0 2px 
 .st .s-rdy{font-size:11px;min-height:20px;padding:1px 8px 1px 7px}
 .st.rdy{box-shadow:none;background:#FBF7EA}
 .st.rdy::after{content:"";position:absolute;top:8px;bottom:8px;right:0;width:3px;border-radius:0 0 0 0;background:#9A7A1F;border-radius:3px 0 0 3px}
+
+.grp{display:flex;flex-direction:column;gap:8px}
+.hs.acc{width:100%;text-align:start;font:inherit;color:inherit;cursor:pointer;min-height:44px}
+.hs.acc:active{background:#E1E4D2}
+.hs.acc.on{border-color:#C3C7AC}
+.tw{display:inline-flex;width:26px;height:26px;border-radius:50%;background:#fff;align-items:center;justify-content:center;transition:transform .2s}
+.tw svg{width:16px;height:16px}
+.tw.on{transform:rotate(180deg)}
+.hrd{align-self:flex-start;display:inline-flex;align-items:center;gap:4px;font-size:11.5px;font-weight:700;color:#fff;background:#9A7A1F;border-radius:999px;padding:2px 9px 2px 8px;min-height:22px}
+.hrd svg{width:12px;height:12px}
 </style></head><body>
 <div dir="rtl">
 <header class="top"><h1>المقرأة الإلكترونية · المعلم (تطبيق iOS) · «الإنجاز» و«ملف الطالب»</h1><p>نموذج تفاعلي · iPhone 15 · بيانات افتراضية · المعلم في الرياض (توقيت مكة)</p></header>
@@ -227,14 +237,14 @@ const lst=a=>`<div class="card lst">${a.map(s=>cardOf(s,1)).join('')}</div>`;
 const nH=n=>n===2?'حلقتان':n<11?n+' حلقات':n+' حلقة';
 const nS=n=>n===1?'طالب واحد':n===2?'طالبان':n<11?n+' طلاب':n+' طالبًا';
 const avg=(a,f)=>Math.round(a.reduce((x,s)=>x+s[f],0)/a.length);
-const sumOf=k=>{const a=ALL().filter(s=>s.h===k);return `<div class="hs" role="group" aria-label="ملخص ${H[k].n}"><div class="row between"><b>${H[k].n}</b><span>${nS(a.length)} · ${H[k].rw}</span></div><div class="hm"><div><span>متوسط الإنجاز</span><span class="row"><span class="bar"><i style="width:${avg(a,'plan')}%;background:var(--gold)"></i></span><b class="ltr">${avg(a,'plan')}%</b></span></div><div><span>متوسط الحضور</span><span class="row"><span class="bar"><i style="width:${avg(a,'att')}%"></i></span><b class="ltr">${avg(a,'att')}%</b></span></div></div></div>`};
+const sumOf=(k,acc)=>{const a=ALL().filter(s=>s.h===k),on=acc&&acc.on,rd=a.filter(s=>s.rdy&&!s.fin).length;const head=`<div class="row between"><b>${H[k].n}</b><span class="row" style="gap:6px"><span>${nS(a.length)} · ${H[k].rw}</span>${acc?`<span class="tw${on?' on':''}">${I.down}</span>`:''}</span></div><div class="hm"><div><span>متوسط الإنجاز</span><span class="row"><span class="bar"><i style="width:${avg(a,'plan')}%;background:var(--gold)"></i></span><b class="ltr">${avg(a,'plan')}%</b></span></div><div><span>متوسط الحضور</span><span class="row"><span class="bar"><i style="width:${avg(a,'att')}%"></i></span><b class="ltr">${avg(a,'att')}%</b></span></div></div>${acc&&!on&&rd?`<span class="hrd">${I.flag}${rd===1?'طالب جاهز للترشيح':rd===2?'طالبان جاهزان للترشيح':rd+' طلاب جاهزون للترشيح'}</span>`:''}`;return acc?`<button class="hs acc${on?' on':''}" data-act="tog" data-v="${k}" aria-expanded="${!!on}" aria-label="${H[k].n}، ${nS(a.length)}، ${on?'اضغط للإغلاق':'اضغط لعرض الطلاب'}">${head}</button>`:`<div class="hs" role="group" aria-label="ملخص ${H[k].n}">${head}</div>`};
 function students(){
  const q=S.q.trim(),src=ALL(),L=src.filter(s=>(S.f==='all'||s.h===S.f)&&(!q||s.n.includes(q))),multi=HK().length>1;
  let body;
  if(S.loading)body=[1,2,3,4].map(()=>'<div class="sk" style="height:64px"></div>').join('');
  else if(S.none)body=`<div class="empty"><span class="ill">${I.users}</span><b>لا يوجد طلاب في حلقاتك حاليًا</b>يظهر هنا طلاب الحلقات المسندة إليك في المقرأة.</div>`;
  else if(!L.length)body=`<div class="empty"><span class="ill">${I.search}</span><b>لا توجد نتائج</b>لا يوجد طالب باسم «${esc(q)}»${S.f!=='all'?' في '+H[S.f].n:''}.</div>`;
- else if(S.f==='all'&&multi)body=HK().map(k=>{const g=L.filter(s=>s.h===k);return g.length?sumOf(k)+lst(g):''}).join('');
+ else if(S.f==='all'&&multi)body=HK().map(k=>{const g=L.filter(s=>s.h===k);if(!g.length)return '';const on=q||S.open.includes(k);return `<div class="grp">${sumOf(k,{on})}${on?lst(g):''}</div>`}).join('');
  else body=(q?`<p class="cnt">${nS(L.length)}</p>`:sumOf(S.f==='all'?HK()[0]:S.f))+lst(L);
  const lbl=S.f==='all'?'كل الحلقات':H[S.f].n;
  const fb=(S.none||!multi)?'':`<div class="fbar"><button class="fbtn ${S.f!=='all'?'on':''}" data-act="pick" aria-haspopup="dialog">${I.filter}<span>${lbl}</span>${I.down}</button>${S.f!=='all'?`<button class="fclr" data-act="f" data-v="all">عرض الكل</button>`:`<span class="fc">${nH(HK().length)} · ${nS(src.length)}</span>`}</div>`;
@@ -318,18 +328,19 @@ function profile(){
 }
 function certSheet(s,h){return `<div class="dim" data-act="close"><div class="sheet" role="dialog" aria-label="الشهادة"><span class="grab"></span><h4>شهادة اجتياز · المستوى ${S.cert}</h4><div class="cert"><div class="in"><span class="o">مقرأة النور الإلكترونية</span><span class="tt">شهادة اجتياز</span><span class="o" style="font-weight:400">تمنح الطالب</span><span class="n">${s.n}</span><span class="w">لاجتيازه اختبار المستوى ${S.cert} في ${h.pr} بتقدير «ممتاز»</span></div><div class="ft"><span>NUR-1448-0${S.cert}4${s.id}</span><span>14 جمادى الأولى 1448</span></div></div><button class="cls" data-act="close">إغلاق</button></div></div>`}
 function render(){const p=document.getElementById('ph');const fx=document.activeElement&&document.activeElement.id==='q';p.innerHTML=S.scr==='stu'?students():profile();if(fx){const q=document.getElementById('q');q&&(q.focus(),q.setSelectionRange(q.value.length,q.value.length))}sync()}
-const A={go(d){S.scr=d.v;S.cert=0;render()},f(d){S.f=d.v;S.pick=0;render()},pick(){S.pick=1;render()},cpick(d,e){if(e.target.closest('.sheet'))return;S.pick=0;render()},clr(){S.q='';render()},open(d){S.id=+d.v;S.scr='pro';S.t='t';S.mon='r';S.day=17;S.fresh=false;render();document.querySelector('#ph .scr').scrollTop=0},t(d){S.t=d.v;render()},mon(d){S.mon=d.v;render()},day(d){S.day=+d.v;render()},cert(d){S.cert=+d.v;render()},close(d,e){if(e.target.closest('.sheet')&&!e.target.closest('.cls'))return;S.cert=0;render()}};
+const A={tog(d){S.open=S.open.includes(d.v)?S.open.filter(x=>x!==d.v):S.open.concat(d.v);render()},go(d){S.scr=d.v;S.cert=0;render()},f(d){S.f=d.v;S.pick=0;render()},pick(){S.pick=1;render()},cpick(d,e){if(e.target.closest('.sheet'))return;S.pick=0;render()},clr(){S.q='';render()},open(d){S.id=+d.v;S.scr='pro';S.t='t';S.mon='r';S.day=17;S.fresh=false;render();document.querySelector('#ph .scr').scrollTop=0},t(d){S.t=d.v;render()},mon(d){S.mon=d.v;render()},day(d){S.day=+d.v;render()},cert(d){S.cert=+d.v;render()},close(d,e){if(e.target.closest('.sheet')&&!e.target.closest('.cls'))return;S.cert=0;render()}};
 document.getElementById('ph').addEventListener('click',e=>{const el=e.target.closest('[data-act]');if(el&&A[el.dataset.act])A[el.dataset.act]({...el.dataset},e)});
 document.getElementById('ph').addEventListener('input',e=>{if(e.target.id==='q'){S.q=e.target.value;render()}});
 document.getElementById('ph').addEventListener('keydown',e=>{if((e.key==='Enter'||e.key===' ')&&e.target.matches('[role=button]')){e.preventDefault();e.target.click()}});
-const B={mon:'r',day:17,scr:'stu',pick:0,one:false,many:false,f:'all',q:'',loading:false,none:false,id:1,t:'t',fresh:false,cert:0};
+const B={mon:'r',day:17,scr:'stu',pick:0,one:false,many:false,f:'all',q:'',loading:false,none:false,id:1,t:'t',fresh:false,cert:0,open:[]};
 const SC=[
- ['1. حلقتان · ملخص لكل حلقة',{},'كل حلقة يسبقها ملخص بخلفية زيتونية فاتحة: الاسم وعدد الطلاب ومتوسط الإنجاز والحضور. «إبراهيم» عليه «جاهز للترشيح» بالذهبي، ويظهر أول حلقته.'],
+ ['1. حلقتان · مغلقتان (الافتراضي)',{},'الحلقات تظهر مغلقة: لكل حلقة ملخص بالاسم وعدد الطلاب ومتوسط الإنجاز والحضور. الضغط على الحلقة يفتحها. لو فيها طالب جاهز للترشيح يظهر تنبيه ذهبي على الملخص وهي مغلقة.'],
+ ['1-ب. حلقة مفتوحة',{open:['a']},'بعد الضغط على «حلقة إتقان جزء عم» تنفتح وتظهر طلابها، والسهم ينقلب. الضغط مرة ثانية يغلقها. «إبراهيم» الجاهز للترشيح أول القائمة.'],
  ['2. الفلتر على حلقة واحدة',{f:'b'},'بعد اختيار حلقة من الفلتر يظهر ملخصها هي فقط أول القائمة، ثم طلابها.'],
  ['3. معلم بحلقة واحدة',{one:true},'لا فلتر حلقات؛ الملخص أول ما في الشاشة بعد البحث. الطالب الجاهز للترشيح أول القائمة.'],
  ['4. جاهز للترشيح بجانب مرشح للختامي',{f:'a'},'«جاهز للترشيح» (ذهبي ممتلئ وإطار ذهبي للكارت) مطلوب فيه إجراء من المعلم، و«مرشح للختامي» (أزرق هادئ) حالة فقط. أول ما يترشح الطالب يتبدّل الوسم.'],
  ['الإنجاز — اختيار الحلقة',{pick:1},'زر واحد «كل الحلقات» يفتح ورقة بكل الحلقات: الاسم والموعد والرواية وعدد الطلاب. يتسع لأي عدد من الحلقات، بدل شرائح تمتد خارج الشاشة.'],
- ['الإنجاز — معلم بخمس حلقات',{many:true},'في «كل الحلقات» يُجمَّع الطلاب تحت اسم كل حلقة بعنوان ثابت أثناء التمرير وعدد طلابها.'],
+ ['الإنجاز — معلم بخمس حلقات',{many:true},'خمس حلقات مغلقة تظهر كلها في شاشة واحدة، والمعلم يفتح الحلقة التي يريدها.'],
  ['الإنجاز — خمس حلقات · الاختيار',{many:true,pick:1},'الورقة تتمرر داخليًا مهما زاد عدد الحلقات.'],
  ['الإنجاز — لا توجد نتائج',{q:'خالد'},'نتيجة بحث فارغة، مع زر مسح داخل حقل البحث.'],
  ['الإنجاز — تحميل',{loading:true},'هيكل تحميل بنفس شكل البطاقات.'],
