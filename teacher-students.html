@@ -188,6 +188,14 @@ button.cd b{background:var(--c);color:#fff}button.cd.sel b{box-shadow:0 0 0 2px 
 .tw.on{transform:rotate(180deg)}
 .hrd{align-self:flex-start;display:inline-flex;align-items:center;gap:4px;font-size:11.5px;font-weight:700;color:#fff;background:#9A7A1F;border-radius:999px;padding:2px 9px 2px 8px;min-height:22px}
 .hrd svg{width:12px;height:12px}
+
+.prg{display:flex;align-items:flex-start;gap:10px;padding:12px 14px}
+.prg+.prg{border-top:1px solid #ECEAE2}
+.prg .t{flex:1;min-width:0;display:flex;flex-direction:column;gap:1px}
+.prg .t b{font-size:14.5px;font-weight:800}.prg .t span{font-size:13px;color:var(--ink)}.prg .t small{font-size:12px;color:var(--ink2)}
+.st2{display:inline-flex;align-items:center;gap:4px;font-size:12px;font-weight:700;border-radius:999px;padding:3px 10px;white-space:nowrap}
+.st2 svg{width:13px;height:13px}
+.st-r{background:#EEF0E4;color:#3E4330}.st-g{background:#9A7A1F;color:#fff}
 </style></head><body>
 <div dir="rtl">
 <header class="top"><h1>المقرأة الإلكترونية · المعلم (تطبيق iOS) · «الإنجاز» و«ملف الطالب»</h1><p>نموذج تفاعلي · iPhone 15 · بيانات افتراضية · المعلم في الرياض (توقيت مكة)</p></header>
@@ -212,11 +220,11 @@ const pat='<svg class="pat" aria-hidden="true"><defs><pattern id="pp" width="44"
 const H={a:{n:'حلقة إتقان جزء عم',pr:'برنامج إتقان جزء عم',br:'فرع الحفظ',rw:'حفص',tm:'الأحد – الخميس · 5:00 م'},b:{n:'حلقة الأعشار المسائية',pr:'برنامج الأعشار',br:'فرع الحفظ والمراجعة',rw:'ورش',tm:'الأحد – الخميس · 7:00 م'},
  c:{n:'حلقة الفجر',pr:'برنامج الأعشار',br:'فرع المراجعة',rw:'حفص',tm:'السبت – الأربعاء · 5:00 ص'},d:{n:'حلقة نور البيان',pr:'برنامج نور البيان',br:'فرع التأسيس',rw:'حفص',tm:'الاثنين والأربعاء · 4:00 م'},e:{n:'حلقة تعاهد القرآن',pr:'برنامج تعاهد القرآن',br:'فرع المراجعة',rw:'قالون',tm:'الجمعة · 9:00 ص'}};
 const STU=[
- {id:1,n:'عبدالله سالم البكري',h:'a',lv:2,att:92,plan:64,last:'عبس: 17 – 42',c:'مصر',tz:'−1 ساعة'},
+ {id:1,gp:1,mr:1,n:'عبدالله سالم البكري',h:'a',lv:2,att:92,plan:64,last:'عبس: 17 – 42',c:'مصر',tz:'−1 ساعة'},
  {id:2,n:'يوسف عارف سيتياوان',h:'a',lv:1,att:85,plan:100,fin:1,last:'الانفطار: 1 – 19',c:'إندونيسيا',tz:'+4 ساعات',req:1},
  {id:3,n:'إبراهيم موسى كوليبالي',h:'a',lv:2,att:78,plan:100,rdy:1,last:'التكوير: 15 – 29',c:'نيجيريا',tz:'−2 ساعة'},
  {id:4,n:'آدم خليل منصور',h:'b',lv:3,att:96,plan:100,last:'الجزء 3 · العُشر الأخير',c:'المملكة المتحدة',tz:'−3 ساعات',fin:1},
- {id:5,n:'معاذ فيصل القحطاني',h:'b',lv:3,att:64,plan:71,last:'الجزء 3 · العُشر 5',c:'السعودية',drop:1},
+ {id:5,mr:1,n:'معاذ فيصل القحطاني',h:'b',lv:3,att:64,plan:71,last:'الجزء 3 · العُشر 5',c:'السعودية',drop:1},
  {id:6,n:'حمزة عمر الدوري',h:'b',lv:2,att:88,plan:47,last:'الجزء 2 · العُشر 8',c:'ماليزيا',tz:'+5 ساعات'},
  {id:7,n:'سعيد ناصر الغامدي',h:'c',lv:1,att:90,plan:22,last:'الجزء 1 · العُشر 3',c:'السعودية',x:1},
  {id:8,n:'طارق جمال حسنين',h:'c',lv:2,att:81,plan:58,last:'الجزء 2 · العُشر 2',c:'مصر',tz:'−1 ساعة',x:1},
@@ -244,7 +252,7 @@ function students(){
  if(S.loading)body=[1,2,3,4].map(()=>'<div class="sk" style="height:64px"></div>').join('');
  else if(S.none)body=`<div class="empty"><span class="ill">${I.users}</span><b>لا يوجد طلاب في حلقاتك حاليًا</b>يظهر هنا طلاب الحلقات المسندة إليك في المقرأة.</div>`;
  else if(!L.length)body=`<div class="empty"><span class="ill">${I.search}</span><b>لا توجد نتائج</b>لا يوجد طالب باسم «${esc(q)}»${S.f!=='all'?' في '+H[S.f].n:''}.</div>`;
- else if(S.f==='all'&&multi)body=HK().map(k=>{const g=L.filter(s=>s.h===k);if(!g.length)return '';const on=q||S.open.includes(k);return `<div class="grp">${sumOf(k,{on})}${on?lst(g):''}</div>`}).join('');
+ else if(S.f==='all'&&multi)body=HK().map(k=>{const g=L.filter(s=>s.h===k);if(!g.length)return '';const few=HK().length<=2,on=q||few||S.open.includes(k);return `<div class="grp">${few?sumOf(k):sumOf(k,{on})}${on?lst(g):''}</div>`}).join('');
  else body=(q?`<p class="cnt">${nS(L.length)}</p>`:sumOf(S.f==='all'?HK()[0]:S.f))+lst(L);
  const lbl=S.f==='all'?'كل الحلقات':H[S.f].n;
  const fb=(S.none||!multi)?'':`<div class="fbar"><button class="fbtn ${S.f!=='all'?'on':''}" data-act="pick" aria-haspopup="dialog">${I.filter}<span>${lbl}</span>${I.down}</button>${S.f!=='all'?`<button class="fclr" data-act="f" data-v="all">عرض الكل</button>`:`<span class="fc">${nH(HK().length)} · ${nS(src.length)}</span>`}</div>`;
@@ -312,21 +320,25 @@ function profile(){
   <div class="sec">طلبات الغياب</div><div class="card">${RQ.map(([st,per,why,hp])=>`<div class="rq"><div class="row between"><b>${hp}</b><span class="a r-${st}">${{o:'مفتوح',ok:'مقبول',no:'مرفوض'}[st]}</span></div><small style="color:var(--ink3)">${per}</small><span class="why">${why}</span></div>`).join('')}</div>`;}
  }
  if(S.t==='r'){
-  if(nw)body=`<div class="sec">المستويات</div><div class="card"><div class="lv"><span class="dot d-cur">${I.clock}</span><div>المستوى 1<small>جارٍ · لم يُتم بعد</small></div></div></div><div class="empty" style="padding-top:24px"><span class="ill">${I.award}</span><b>لا توجد اختبارات بعد</b>تظهر هنا نتائج الاختبارات والشهادات الصادرة.</div>`;
-  else{const done=s.lv-1;
-  const LV=Array.from({length:s.lv},(_,i)=>i<done?[`المستوى ${i+1}`,i===done-1?'أُتم 14 جمادى الأولى 1448 · 25 أكتوبر 2026':'أُتم 9 ربيع الآخر 1448 · 21 سبتمبر 2026',1]:[`المستوى ${i+1}`,s.plan===100?'أُتمت الخطة · بانتظار الاختبار الختامي':'جارٍ',0]);
-  const EX=[];for(let i=1;i<=done;i++)EX.push([`اختبار المستوى ${i}`,'m','مرحلي',i===done?94:91,'ممتاز',i===done?'12 جمادى الأولى 1448 · 23 أكتوبر 2026':'7 ربيع الآخر 1448 · 19 سبتمبر 2026']);
-  EX.push(['اختبار القياس','q','قياس',88,'جيد جدًا','3 جمادى الآخرة 1448 · 12 نوفمبر 2026']);
-  body=`<div class="sec">المستويات</div><div class="card">${LV.map(([n,d,ok])=>`<div class="lv"><span class="dot ${ok?'d-ok':'d-cur'}">${ok?I.ok:I.clock}</span><div>${n}<small>${d}</small></div></div>`).join('')}</div>
-  <div class="sec">نتائج الاختبارات</div><div class="card"><div class="pg">${h.pr} · ${h.br}</div>${EX.map(([n,k,tl,sc,gr,dt])=>`<div class="ex"><div class="t"><b>${n}<span class="ty ty-${k}">${tl}</span></b><small>${dt}</small></div><div class="sc2"><b class="ltr">${sc}</b><small>${gr}</small></div></div>`).join('')}</div>
-  <div class="sec">الشهادات الصادرة</div>${done?`<div class="card">${Array.from({length:done},(_,i)=>`<div class="ce"><span class="mini"><i></i><i style="width:36px"></i><i style="width:26px"></i></span><div class="t">شهادة اجتياز اختبار مرحلي<small>المستوى ${i+1} · ${i===done-1?'14 جمادى الأولى 1448':'9 ربيع الآخر 1448'}</small></div><button class="btn2" data-act="cert" data-v="${i+1}">عرض</button></div>`).join('')}</div>`:'<p class="note">لا توجد شهادات صادرة بعد.</p>'}`;}
+  const G=s.gp?{pr:'برنامج تصحيح التلاوة',br:'فرع قصار السور',in:'8 صفر 1448 · 22 يوليو 2026',out:'20 ربيع الأول 1448 · 2 سبتمبر 2026'}:null;
+  const cur={pr:h.pr,br:h.br,in:G?'22 ربيع الأول 1448 · 4 سبتمبر 2026':'8 ربيع الأول 1448 · 21 أغسطس 2026'};
+  const prow=(p,gr)=>`<div class="prg"><div class="t"><b>${p.pr}</b><span>${p.br}</span><small>التسكين: ${p.in}</small>${gr?`<small>التخرج: ${p.out}</small>`:(!nw&&s.fin?'<small>أتم الخطة · مرشح للاختبار الختامي</small>':'')}</div><span class="st2 ${gr?'st-g':'st-r'}">${gr?I.award+'خريج':'جارٍ'}</span></div>`;
+  const progs=`<div class="sec">البرامج</div><div class="card">${prow(cur,0)}${G?prow(G,1):''}</div>`;
+  if(nw)body=progs+`<div class="empty" style="padding-top:24px"><span class="ill">${I.award}</span><b>لا توجد اختبارات بعد</b>تظهر هنا نتائج الاختبارات وشهادة إتمام البرنامج.</div>`;
+  else{
+  const ex=(n,k,tl,sc,gr,dt)=>`<div class="ex"><div class="t"><b>${n}<span class="ty ty-${k}">${tl}</span></b><small>${dt}</small></div><div class="sc2"><b class="ltr">${sc}</b><small>${gr}</small></div></div>`;
+  const ce=[ex('اختبار القياس','q','قياس',88,'جيد جدًا','3 جمادى الآخرة 1448 · 12 نوفمبر 2026')];
+  if(s.mr)ce.unshift(ex('الاختبار المرحلي','m','مرحلي',91,'ممتاز','14 جمادى الأولى 1448 · 25 أكتوبر 2026'));
+  const grp=(p,rows)=>`<div class="card"><div class="pg">${p.pr} · ${p.br}</div>${rows.join('')}</div>`;
+  body=progs+`<div class="sec">نتائج الاختبارات</div>${grp(cur,ce)}${G?grp(G,[ex('الاختبار الختامي','k','ختامي',93,'ممتاز','18 ربيع الأول 1448 · 31 أغسطس 2026')]):''}
+  <div class="sec">الشهادات الصادرة</div>${G?`<div class="card"><div class="ce"><span class="mini"><i></i><i style="width:36px"></i><i style="width:26px"></i></span><div class="t">شهادة إتمام البرنامج<small>${G.pr} · ${G.out.split(' · ')[0]}</small></div><button class="btn2" data-act="cert" data-v="1">عرض</button></div></div>`:'<p class="note">لا توجد شهادات صادرة بعد. تصدر «شهادة إتمام البرنامج» عند تخرج الطالب.</p>'}`;}
  }
  const tzl=s.tz?`<span class="tz">${I.globe}${s.c} · توقيته: ${s.tz}</span>`:`<span class="tz">${I.globe}${s.c}</span>`;
  return `<div class="screen">${sb}<div class="hd ph">${pat}<div class="row between"><button class="back" data-act="go" data-v="stu" aria-label="رجوع إلى الإنجاز">${I.back}</button><span class="tg">مقرأة</span></div>
  <h2>${s.n}</h2><div class="l">${h.n}</div><div class="l">${h.pr} · ${h.br} · المستوى ${s.lv}</div><div class="row" style="flex-wrap:wrap;gap:6px;margin-top:4px"><span class="tg">رواية ${h.rw}</span>${tzl}</div></div>
  <div class="scr">${kp}${seg}${body}</div>${tabbar('stu')}${S.cert?certSheet(s,h):''}</div>`;
 }
-function certSheet(s,h){return `<div class="dim" data-act="close"><div class="sheet" role="dialog" aria-label="الشهادة"><span class="grab"></span><h4>شهادة اجتياز · المستوى ${S.cert}</h4><div class="cert"><div class="in"><span class="o">مقرأة النور الإلكترونية</span><span class="tt">شهادة اجتياز</span><span class="o" style="font-weight:400">تمنح الطالب</span><span class="n">${s.n}</span><span class="w">لاجتيازه اختبار المستوى ${S.cert} في ${h.pr} بتقدير «ممتاز»</span></div><div class="ft"><span>NUR-1448-0${S.cert}4${s.id}</span><span>14 جمادى الأولى 1448</span></div></div><button class="cls" data-act="close">إغلاق</button></div></div>`}
+function certSheet(s,h){return `<div class="dim" data-act="close"><div class="sheet" role="dialog" aria-label="الشهادة"><span class="grab"></span><h4>شهادة إتمام البرنامج</h4><div class="cert"><div class="in"><span class="o">مقرأة النور الإلكترونية</span><span class="tt">شهادة إتمام البرنامج</span><span class="o" style="font-weight:400">تمنح الطالب</span><span class="n">${s.n}</span><span class="w">لإتمامه برنامج تصحيح التلاوة — فرع قصار السور بتقدير «ممتاز»</span></div><div class="ft"><span>NUR-1448-01${s.id}</span><span>20 ربيع الأول 1448</span></div></div><button class="cls" data-act="close">إغلاق</button></div></div>`}
 function render(){const p=document.getElementById('ph');const fx=document.activeElement&&document.activeElement.id==='q';p.innerHTML=S.scr==='stu'?students():profile();if(fx){const q=document.getElementById('q');q&&(q.focus(),q.setSelectionRange(q.value.length,q.value.length))}sync()}
 const A={tog(d){S.open=S.open.includes(d.v)?S.open.filter(x=>x!==d.v):S.open.concat(d.v);render()},go(d){S.scr=d.v;S.cert=0;render()},f(d){S.f=d.v;S.pick=0;render()},pick(){S.pick=1;render()},cpick(d,e){if(e.target.closest('.sheet'))return;S.pick=0;render()},clr(){S.q='';render()},open(d){S.id=+d.v;S.scr='pro';S.t='t';S.mon='r';S.day=17;S.fresh=false;render();document.querySelector('#ph .scr').scrollTop=0},t(d){S.t=d.v;render()},mon(d){S.mon=d.v;render()},day(d){S.day=+d.v;render()},cert(d){S.cert=+d.v;render()},close(d,e){if(e.target.closest('.sheet')&&!e.target.closest('.cls'))return;S.cert=0;render()}};
 document.getElementById('ph').addEventListener('click',e=>{const el=e.target.closest('[data-act]');if(el&&A[el.dataset.act])A[el.dataset.act]({...el.dataset},e)});
@@ -334,13 +346,13 @@ document.getElementById('ph').addEventListener('input',e=>{if(e.target.id==='q')
 document.getElementById('ph').addEventListener('keydown',e=>{if((e.key==='Enter'||e.key===' ')&&e.target.matches('[role=button]')){e.preventDefault();e.target.click()}});
 const B={mon:'r',day:17,scr:'stu',pick:0,one:false,many:false,f:'all',q:'',loading:false,none:false,id:1,t:'t',fresh:false,cert:0,open:[]};
 const SC=[
- ['1. حلقتان · مغلقتان (الافتراضي)',{},'الحلقات تظهر مغلقة: لكل حلقة ملخص بالاسم وعدد الطلاب ومتوسط الإنجاز والحضور. الضغط على الحلقة يفتحها. لو فيها طالب جاهز للترشيح يظهر تنبيه ذهبي على الملخص وهي مغلقة.'],
- ['1-ب. حلقة مفتوحة',{open:['a']},'بعد الضغط على «حلقة إتقان جزء عم» تنفتح وتظهر طلابها، والسهم ينقلب. الضغط مرة ثانية يغلقها. «إبراهيم» الجاهز للترشيح أول القائمة.'],
+ ['1. حلقتان · مفتوحتان',{},'معلم بحلقتين أو أقل: الحلقات مفتوحة دائمًا، وفوق طلاب كل حلقة ملخصها بالاسم وعدد الطلاب ومتوسط الإنجاز والحضور. «إبراهيم» الجاهز للترشيح أول حلقته.'],
  ['2. الفلتر على حلقة واحدة',{f:'b'},'بعد اختيار حلقة من الفلتر يظهر ملخصها هي فقط أول القائمة، ثم طلابها.'],
  ['3. معلم بحلقة واحدة',{one:true},'لا فلتر حلقات؛ الملخص أول ما في الشاشة بعد البحث. الطالب الجاهز للترشيح أول القائمة.'],
  ['4. جاهز للترشيح بجانب مرشح للختامي',{f:'a'},'«جاهز للترشيح» (ذهبي ممتلئ وإطار ذهبي للكارت) مطلوب فيه إجراء من المعلم، و«مرشح للختامي» (أزرق هادئ) حالة فقط. أول ما يترشح الطالب يتبدّل الوسم.'],
  ['الإنجاز — اختيار الحلقة',{pick:1},'زر واحد «كل الحلقات» يفتح ورقة بكل الحلقات: الاسم والموعد والرواية وعدد الطلاب. يتسع لأي عدد من الحلقات، بدل شرائح تمتد خارج الشاشة.'],
- ['الإنجاز — معلم بخمس حلقات',{many:true},'خمس حلقات مغلقة تظهر كلها في شاشة واحدة، والمعلم يفتح الحلقة التي يريدها.'],
+ ['الإنجاز — خمس حلقات · مغلقة',{many:true},'أكثر من حلقتين: الحلقات مغلقة وتظهر كلها في شاشة واحدة. الحلقة التي فيها طالب جاهز للترشيح عليها تنبيه ذهبي وهي مغلقة.'],
+ ['الإنجاز — خمس حلقات · حلقة مفتوحة',{many:true,open:['a']},'الضغط على ملخص الحلقة يفتحها ويظهر طلابها، والضغط مرة ثانية يغلقها.'],
  ['الإنجاز — خمس حلقات · الاختيار',{many:true,pick:1},'الورقة تتمرر داخليًا مهما زاد عدد الحلقات.'],
  ['الإنجاز — لا توجد نتائج',{q:'خالد'},'نتيجة بحث فارغة، مع زر مسح داخل حقل البحث.'],
  ['الإنجاز — تحميل',{loading:true},'هيكل تحميل بنفس شكل البطاقات.'],
@@ -348,9 +360,9 @@ const SC=[
  ['ملف الطالب — التسميع',{scr:'pro',id:1,t:'t'},'تقويم هجري للشهر كما في تطبيق الطالب: كل يوم دراسي ملوّن بحالة الحضور، واليوم المختار تظهر تحته تفاصيله: الحفظ والربط والمراجعة بمواضعها، والتقييم من 10. الأسهم تنقل بين الأشهر.'],
  ['ملف الطالب — تسميع يوم سابق',{scr:'pro',id:1,t:'t',mon:'j',day:7},'الشهر السابق، واليوم المختار 28 جمادى الآخرة.'],
  ['ملف الطالب — الحضور',{scr:'pro',id:1,t:'a'},'مخطط دائري بالنسبة وتوزيع الحالات، ثم سجل الحضور، ثم طلبات الغياب بحالاتها والفترة والسبب.'],
- ['ملف الطالب — السجل الأكاديمي',{scr:'pro',id:1,t:'r'},'المستويات المُتمّة بتاريخها، ونتائج الاختبارات مجمّعة تحت البرنامج بوسم النوع، والشهادات الصادرة بزر «عرض».'],
- ['ملف الطالب — عرض شهادة',{scr:'pro',id:1,t:'r',cert:1},'«عرض» يفتح الشهادة في ورقة للعرض فقط.'],
- ['ملف مرشح للختامي',{scr:'pro',id:4,t:'r'},'طالب أتم خطة المستوى: الإنجاز 100%، والمستوى الحالي «بانتظار الاختبار الختامي». مقيم في المملكة المتحدة: «توقيته −3 ساعات».'],
+ ['ملف الطالب — السجل الأكاديمي',{scr:'pro',id:1,t:'r'},'«البرامج»: سطر لكل برنامج بالفرع والحالة (جارٍ / خريج) وتاريخ التسكين والتخرج. الاختبارات مجمّعة تحت البرنامج: القياس والختامي، والمرحلي لأن للطالب نتيجة فيه. الشهادات: «إتمام البرنامج» فقط.'],
+ ['ملف الطالب — عرض شهادة',{scr:'pro',id:1,t:'r',cert:1},'«عرض» يفتح شهادة إتمام البرنامج في ورقة للعرض فقط.'],
+ ['ملف مرشح للختامي',{scr:'pro',id:4,t:'r'},'طالب أتم خطة البرنامج: الإنجاز 100%، والبرنامج «جارٍ» وتحته «أتم الخطة · مرشح للاختبار الختامي». مقيم في المملكة المتحدة: «توقيته −3 ساعات».'],
  ['ملف طالب بطلب غياب مفتوح',{scr:'pro',id:2,t:'a'},'الطلب المفتوح أول القائمة. الشاشة للعرض فقط؛ القبول والرفض يبقيان من شاشة الحلقة كما هما.'],
  ['ملف طالب جديد — فارغ',{scr:'pro',id:6,t:'t',fresh:true},'طالب سُكّن حديثًا: التقويم بلا أيام ملوّنة و«لا يوجد تسميع مسجل بعد». في الحضور «لا توجد بيانات كافية» بدل 0%، وفي السجل «لا توجد اختبارات بعد».'],
  ['طالب مقيم في المملكة',{scr:'pro',id:5,t:'t'},'دولة الإقامة بتوقيت مكة نفسه، فلا يظهر فرق توقيت.']];
