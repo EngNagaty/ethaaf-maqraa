@@ -157,6 +157,27 @@ button.cd b{background:var(--c);color:#fff}button.cd.sel b{box-shadow:0 0 0 2px 
 .cert .ft{position:absolute;bottom:10px;left:14px;right:14px;display:flex;justify-content:space-between;font-size:7px;color:var(--ink2);direction:ltr}
 .cls{min-height:48px;border-radius:12px;background:#F1F0EB;font-weight:700;font-size:15px;width:100%}
 .ltr{direction:ltr;unicode-bidi:isolate}
+
+/* compact student rows */
+.lst{display:flex;flex-direction:column;padding:0;overflow:hidden}
+.st{display:flex;flex-direction:row;align-items:center;gap:10px;padding:9px 12px 9px 8px;min-height:60px;text-align:start;width:100%;background:none;border:0;position:relative;box-shadow:none;border-radius:0}
+.st+.st::before{content:"";position:absolute;top:0;right:12px;left:0;border-top:1px solid #ECEAE2}
+.st:active{background:#F4F3EE}
+.st .sl{flex:1;min-width:0;display:flex;flex-direction:column;gap:2px}
+.st .nm{font-size:15px;font-weight:800;line-height:1.35;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.st .sub{font-size:12px;color:var(--ink2);margin:0;display:flex;align-items:center;gap:6px;flex-wrap:wrap}
+.st .mx{display:flex;flex-direction:column;gap:3px;flex-shrink:0;width:112px}
+.st .att{display:flex;align-items:center;gap:5px;font-size:11.5px;color:var(--ink2)}
+.st .al{width:30px;flex-shrink:0}
+.st .bar{flex:1;height:4px;max-width:none}
+.st .att b{width:34px;text-align:left;font-size:12px;color:var(--ink)}
+.st .chev{flex-shrink:0;display:flex}
+.st .tags{display:inline-flex;gap:4px;flex-wrap:wrap}
+.st .s{font-size:11px;min-height:20px;padding:1px 7px 1px 6px;gap:3px}
+.st .s svg{width:12px;height:12px}
+.st .s-rdy{font-size:11px;min-height:20px;padding:1px 8px 1px 7px}
+.st.rdy{box-shadow:none;background:#FBF7EA}
+.st.rdy::after{content:"";position:absolute;top:8px;bottom:8px;right:0;width:3px;border-radius:0 0 0 0;background:#9A7A1F;border-radius:3px 0 0 3px}
 </style></head><body>
 <div dir="rtl">
 <header class="top"><h1>المقرأة الإلكترونية · المعلم (تطبيق iOS) · «الإنجاز» و«ملف الطالب»</h1><p>نموذج تفاعلي · iPhone 15 · بيانات افتراضية · المعلم في الرياض (توقيت مكة)</p></header>
@@ -201,19 +222,20 @@ const HK=()=>S.one?['a']:S.many?['a','b','c','d','e']:['a','b'];
 const rk=s=>s.rdy&&!s.fin?0:s.fin?1:2;
 const ALL=()=>STU.filter(s=>HK().includes(s.h)&&(!s.x||S.many)).sort((a,b)=>rk(a)-rk(b));
 const sub=(s,g)=>`${g?'':H[s.h].n+' · '}${H[s.h].rw} · المستوى ${s.lv}`;
-const cardOf=(s,g)=>`<button class="card st${s.rdy&&!s.fin?' rdy':''}" data-act="open" data-v="${s.id}"><span class="row" style="width:100%"><span class="nm">${s.n}</span><span class="chev">${I.chev}</span></span><span class="sub">${sub(s,g)}</span><span class="mx"><span class="att"><span class="al">الحضور</span><span class="bar"><i style="width:${s.att}%"></i></span><b class="ltr">${s.att}%</b></span><span class="att"><span class="al">الإنجاز</span><span class="bar"><i style="width:${Math.min(s.plan,100)}%;background:var(--gold)"></i></span><b class="ltr">${s.plan}%</b></span></span>${tagsOf(s)?`<span class="tags">${tagsOf(s)}</span>`:''}</button>`;
+const cardOf=(s,g)=>`<button class="st${s.rdy&&!s.fin?' rdy':''}" data-act="open" data-v="${s.id}" aria-label="${s.n}، المستوى ${s.lv}، الإنجاز ${s.plan}%، الحضور ${s.att}%"><span class="sl"><span class="nm">${s.n}</span><span class="sub">المستوى ${s.lv}${tagsOf(s)?`<span class="tags">${tagsOf(s)}</span>`:''}</span></span><span class="mx"><span class="att"><span class="al">إنجاز</span><span class="bar"><i style="width:${Math.min(s.plan,100)}%;background:var(--gold)"></i></span><b class="ltr">${s.plan}%</b></span><span class="att"><span class="al">حضور</span><span class="bar"><i style="width:${s.att}%"></i></span><b class="ltr">${s.att}%</b></span></span><span class="chev">${I.chev}</span></button>`;
+const lst=a=>`<div class="card lst">${a.map(s=>cardOf(s,1)).join('')}</div>`;
 const nH=n=>n===2?'حلقتان':n<11?n+' حلقات':n+' حلقة';
 const nS=n=>n===1?'طالب واحد':n===2?'طالبان':n<11?n+' طلاب':n+' طالبًا';
 const avg=(a,f)=>Math.round(a.reduce((x,s)=>x+s[f],0)/a.length);
-const sumOf=k=>{const a=ALL().filter(s=>s.h===k);return `<div class="hs" role="group" aria-label="ملخص ${H[k].n}"><div class="row between"><b>${H[k].n}</b><span>${nS(a.length)}</span></div><div class="hm"><div><span>متوسط الإنجاز</span><span class="row"><span class="bar"><i style="width:${avg(a,'plan')}%;background:var(--gold)"></i></span><b class="ltr">${avg(a,'plan')}%</b></span></div><div><span>متوسط الحضور</span><span class="row"><span class="bar"><i style="width:${avg(a,'att')}%"></i></span><b class="ltr">${avg(a,'att')}%</b></span></div></div></div>`};
+const sumOf=k=>{const a=ALL().filter(s=>s.h===k);return `<div class="hs" role="group" aria-label="ملخص ${H[k].n}"><div class="row between"><b>${H[k].n}</b><span>${nS(a.length)} · ${H[k].rw}</span></div><div class="hm"><div><span>متوسط الإنجاز</span><span class="row"><span class="bar"><i style="width:${avg(a,'plan')}%;background:var(--gold)"></i></span><b class="ltr">${avg(a,'plan')}%</b></span></div><div><span>متوسط الحضور</span><span class="row"><span class="bar"><i style="width:${avg(a,'att')}%"></i></span><b class="ltr">${avg(a,'att')}%</b></span></div></div></div>`};
 function students(){
  const q=S.q.trim(),src=ALL(),L=src.filter(s=>(S.f==='all'||s.h===S.f)&&(!q||s.n.includes(q))),multi=HK().length>1;
  let body;
- if(S.loading)body=[1,2,3,4].map(()=>'<div class="sk" style="height:118px"></div>').join('');
+ if(S.loading)body=[1,2,3,4].map(()=>'<div class="sk" style="height:64px"></div>').join('');
  else if(S.none)body=`<div class="empty"><span class="ill">${I.users}</span><b>لا يوجد طلاب في حلقاتك حاليًا</b>يظهر هنا طلاب الحلقات المسندة إليك في المقرأة.</div>`;
  else if(!L.length)body=`<div class="empty"><span class="ill">${I.search}</span><b>لا توجد نتائج</b>لا يوجد طالب باسم «${esc(q)}»${S.f!=='all'?' في '+H[S.f].n:''}.</div>`;
- else if(S.f==='all'&&multi)body=HK().map(k=>{const g=L.filter(s=>s.h===k);return g.length?sumOf(k)+g.map(s=>cardOf(s,1)).join(''):''}).join('');
- else body=(q?`<p class="cnt">${nS(L.length)}</p>`:sumOf(S.f==='all'?HK()[0]:S.f))+L.map(s=>cardOf(s,1)).join('');
+ else if(S.f==='all'&&multi)body=HK().map(k=>{const g=L.filter(s=>s.h===k);return g.length?sumOf(k)+lst(g):''}).join('');
+ else body=(q?`<p class="cnt">${nS(L.length)}</p>`:sumOf(S.f==='all'?HK()[0]:S.f))+lst(L);
  const lbl=S.f==='all'?'كل الحلقات':H[S.f].n;
  const fb=(S.none||!multi)?'':`<div class="fbar"><button class="fbtn ${S.f!=='all'?'on':''}" data-act="pick" aria-haspopup="dialog">${I.filter}<span>${lbl}</span>${I.down}</button>${S.f!=='all'?`<button class="fclr" data-act="f" data-v="all">عرض الكل</button>`:`<span class="fc">${nH(HK().length)} · ${nS(src.length)}</span>`}</div>`;
  const sheet=S.pick?`<div class="dim" data-act="cpick"><div class="sheet" role="dialog" aria-label="اختر الحلقة"><span class="grab"></span><h4>اختر الحلقة</h4><div class="opts">${[['all','كل الحلقات',nH(HK().length),src.length]].concat(HK().map(k=>[k,H[k].n,H[k].tm+' · '+H[k].rw,src.filter(s=>s.h===k).length])).map(([k,n,m,c])=>`<button class="opt" data-act="f" data-v="${k}" aria-pressed="${S.f===k}"><span class="ck">${S.f===k?I.ok:''}</span><span style="flex:1;text-align:start"><b>${n}</b><small>${m}</small></span><span class="oc">${c}</span></button>`).join('')}</div></div></div>`:'';
