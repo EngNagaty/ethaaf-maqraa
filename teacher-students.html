@@ -29,6 +29,7 @@ svg.i{width:20px;height:20px;stroke:currentColor;fill:none;stroke-width:1.8;stro
 .row{display:flex;align-items:center;gap:8px}.between{justify-content:space-between}
 .hd{background:var(--exD);color:#fff;margin-top:-47px;padding:53px 16px 14px;position:relative;flex-shrink:0;border-radius:0 0 20px 20px;overflow:hidden}
 .hd>*:not(.pat){position:relative}
+.bell{width:44px;height:44px;border-radius:50%;background:rgba(255,255,255,.14);display:grid;place-items:center;color:#fff;position:relative}.bdn{position:absolute;top:-3px;left:-4px;background:#C0392B;color:#fff;font-style:normal;font-size:11px;font-weight:700;border-radius:9px;padding:0 6px;line-height:18px}
 .lt{font-size:30px;font-weight:800;line-height:1.2;margin:0}
 .tg{font-size:11.5px;font-weight:700;padding:2px 9px;border-radius:999px;background:var(--tag);color:#3C382E;white-space:nowrap}
 .tg2{font-size:11.5px;font-weight:600;padding:2px 9px;border-radius:999px;background:#F1F0EB;color:#3B3D33;white-space:nowrap}
@@ -41,6 +42,9 @@ svg.i{width:20px;height:20px;stroke:currentColor;fill:none;stroke-width:1.8;stro
 .fbtn span{white-space:nowrap;overflow:hidden;text-overflow:ellipsis}.fbtn.on{background:var(--exO);border-color:var(--exO);color:#fff}
 .fbtn svg{width:16px;height:16px}.fc,.one{font-size:12.5px;color:var(--ink3)}.one{font-weight:700;color:var(--ink2)}
 .fclr{min-height:44px;padding:0 6px;font-size:13px;font-weight:700;color:var(--exO);text-decoration:underline;text-underline-offset:4px}
+.hs{background:#E9EBDD;border-radius:16px;padding:12px 14px;display:flex;flex-direction:column;gap:10px;margin-top:4px;border:1px solid #D6D9C4}
+.hs>.row b{font-size:15.5px;font-weight:800}.hs>.row span{font-size:12.5px;color:var(--ink2);font-weight:600}
+.hm{display:grid;grid-template-columns:1fr 1fr;gap:12px}.hm>div{display:flex;flex-direction:column;gap:3px}.hm>div>span:first-child{font-size:12px;color:var(--ink2)}.hm .bar{max-width:none;flex:1;background:#D7D9C9}.hm b{font-size:14.5px}
 .gh{display:flex;justify-content:space-between;align-items:baseline;margin:6px 4px -2px;position:sticky;top:-12px;background:var(--g);padding-block:6px;z-index:1}
 .gh b{font-size:14.5px}.gh span{font-size:12.5px;color:var(--ink3)}
 .opts{display:flex;flex-direction:column;max-height:430px;overflow:auto}
@@ -64,11 +68,13 @@ svg.i{width:20px;height:20px;stroke:currentColor;fill:none;stroke-width:1.8;stro
 .tags{display:flex;gap:6px;flex-wrap:wrap}
 .s{display:inline-flex;align-items:center;gap:4px;font-size:12px;font-weight:700;border-radius:999px;padding:3px 10px 3px 9px;min-height:26px}
 .s svg{width:14px;height:14px;stroke-width:2.2}
+.s-rdy{background:#9A7A1F;color:#fff;font-size:13px;padding:5px 12px 5px 11px;min-height:30px}.s-rdy svg{width:15px;height:15px}
+.st.rdy{box-shadow:0 0 0 1.5px #C9A94D,0 1px 3px rgba(60,58,40,.12)}
 .s-fin{background:var(--info);color:var(--infoT)}.s-req{background:#FFF1DC;color:#8A4B0A}.s-drop{background:var(--err);color:var(--errT)}
 .chev{color:#A8A697;margin-inline-start:auto}
 .tab{flex-shrink:0;background:var(--exD);display:grid;grid-template-columns:repeat(4,minmax(0,1fr));padding:8px 6px 28px;gap:2px}
 .tab span{display:flex;flex-direction:column;align-items:center;gap:3px;font-size:11.5px;font-weight:700;color:#D9DBC8;padding:6px 2px;border-radius:12px;min-height:50px}
-.tab span.on{background:var(--beige);color:var(--exD)}
+.tab{overflow:hidden}.tab span{position:relative}.tab span.on{color:#fff}.tab span.on::after{content:"";position:absolute;bottom:-34px;left:50%;transform:translateX(-50%);border:10px solid transparent;border-bottom:14px solid var(--g)}
 .sk{background:linear-gradient(90deg,#ECEBE5 0,#F6F5F1 50%,#ECEBE5 100%);background-size:200% 100%;animation:sh 1.2s linear infinite;border-radius:16px}
 @keyframes sh{to{background-position:-200% 0}}
 @media (prefers-reduced-motion:reduce){.sk{animation:none}}
@@ -153,7 +159,7 @@ button.cd b{background:var(--c);color:#fff}button.cd.sel b{box-shadow:0 0 0 2px 
 .ltr{direction:ltr;unicode-bidi:isolate}
 </style></head><body>
 <div dir="rtl">
-<header class="top"><h1>المقرأة الإلكترونية · المعلم (تطبيق iOS) · «طلابي» و«ملف الطالب»</h1><p>نموذج تفاعلي · iPhone 15 · بيانات افتراضية · المعلم في الرياض (توقيت مكة)</p></header>
+<header class="top"><h1>المقرأة الإلكترونية · المعلم (تطبيق iOS) · «الإنجاز» و«ملف الطالب»</h1><p>نموذج تفاعلي · iPhone 15 · بيانات افتراضية · المعلم في الرياض (توقيت مكة)</p></header>
 <div class="wrap">
  <aside class="panel" id="list" aria-label="الحالات"></aside>
  <main class="stage">
@@ -170,14 +176,14 @@ const I={back:sv('<path d="M9 6l6 6-6 6"/>'),chev:sv('<path d="M15 6l-6 6 6 6"/>
  home:sv('<path d="M3 10.5 12 3l9 7.5V21H3z"/>'),users:sv('<circle cx="9" cy="8" r="3.5"/><path d="M2.5 20c.8-3.6 3.4-5.5 6.5-5.5s5.7 1.9 6.5 5.5"/><path d="M15.5 4.8a3.5 3.5 0 0 1 0 6.4M18 14.8c1.8.7 3 2.4 3.5 5.2"/>'),
  chat:sv('<path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/>'),bell:sv('<path d="M6 8a6 6 0 0 1 12 0c0 7 3 8 3 8H3s3-1 3-8"/><path d="M10 20a2 2 0 0 0 4 0"/>'),user:sv('<circle cx="12" cy="8" r="4"/><path d="M4 21c1.5-4 4.5-6 8-6s6.5 2 8 6"/>'),
  award:sv('<circle cx="12" cy="9" r="5"/><path d="M9 13.5L7.5 21l4.5-2.5 4.5 2.5L15 13.5"/>'),clip:sv('<path d="M21 11l-8.5 8.5a5 5 0 0 1-7-7L14 4a3.5 3.5 0 0 1 5 5l-8.5 8.5a2 2 0 0 1-3-3L15 7"/>'),
- alert:sv('<path d="M12 4l9 16H3z"/><path d="M12 10v4M12 17h.01"/>'),ok:sv('<path d="M5 12.5l4.5 4.5L19 7.5"/>'),clock:sv('<circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/>'),globe:sv('<circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3c2.5 2.7 3.8 5.7 3.8 9s-1.3 6.3-3.8 9c-2.5-2.7-3.8-5.7-3.8-9S9.5 5.7 12 3z"/>'),book:sv('<path d="M4 5a2 2 0 0 1 2-2h13v16H6a2 2 0 0 0-2 2z"/><path d="M4 19V5"/>'),filter:sv('<path d="M4 6h16M7 12h10M10 18h4"/>'),down:sv('<path d="M6 9l6 6 6-6"/>')};
+ alert:sv('<path d="M12 4l9 16H3z"/><path d="M12 10v4M12 17h.01"/>'),ok:sv('<path d="M5 12.5l4.5 4.5L19 7.5"/>'),clock:sv('<circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/>'),globe:sv('<circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3c2.5 2.7 3.8 5.7 3.8 9s-1.3 6.3-3.8 9c-2.5-2.7-3.8-5.7-3.8-9S9.5 5.7 12 3z"/>'),book:sv('<path d="M4 5a2 2 0 0 1 2-2h13v16H6a2 2 0 0 0-2 2z"/><path d="M4 19V5"/>'),chart:sv('<path d="M4 20V10M10 20V4M16 20v-7M22 20H2"/>'),flag:sv('<path d="M5 21V4M5 4h11l-2 4 2 4H5"/>'),filter:sv('<path d="M4 6h16M7 12h10M10 18h4"/>'),down:sv('<path d="M6 9l6 6 6-6"/>')};
 const pat='<svg class="pat" aria-hidden="true"><defs><pattern id="pp" width="44" height="44" patternUnits="userSpaceOnUse"><path d="M22 8l3.3 10.7L36 22l-10.7 3.3L22 36l-3.3-10.7L8 22l10.7-3.3z" fill="none" stroke="#ECF6BC" stroke-width="1"/></pattern></defs><rect width="100%" height="100%" fill="url(#pp)"/></svg>';
 const H={a:{n:'حلقة إتقان جزء عم',pr:'برنامج إتقان جزء عم',br:'فرع الحفظ',rw:'حفص',tm:'الأحد – الخميس · 5:00 م'},b:{n:'حلقة الأعشار المسائية',pr:'برنامج الأعشار',br:'فرع الحفظ والمراجعة',rw:'ورش',tm:'الأحد – الخميس · 7:00 م'},
  c:{n:'حلقة الفجر',pr:'برنامج الأعشار',br:'فرع المراجعة',rw:'حفص',tm:'السبت – الأربعاء · 5:00 ص'},d:{n:'حلقة نور البيان',pr:'برنامج نور البيان',br:'فرع التأسيس',rw:'حفص',tm:'الاثنين والأربعاء · 4:00 م'},e:{n:'حلقة تعاهد القرآن',pr:'برنامج تعاهد القرآن',br:'فرع المراجعة',rw:'قالون',tm:'الجمعة · 9:00 ص'}};
 const STU=[
  {id:1,n:'عبدالله سالم البكري',h:'a',lv:2,att:92,plan:64,last:'عبس: 17 – 42',c:'مصر',tz:'−1 ساعة'},
- {id:2,n:'يوسف عارف سيتياوان',h:'a',lv:1,att:85,plan:38,last:'الانفطار: 1 – 19',c:'إندونيسيا',tz:'+4 ساعات',req:1},
- {id:3,n:'إبراهيم موسى كوليبالي',h:'a',lv:2,att:78,plan:55,last:'التكوير: 1 – 14',c:'نيجيريا',tz:'−2 ساعة'},
+ {id:2,n:'يوسف عارف سيتياوان',h:'a',lv:1,att:85,plan:100,fin:1,last:'الانفطار: 1 – 19',c:'إندونيسيا',tz:'+4 ساعات',req:1},
+ {id:3,n:'إبراهيم موسى كوليبالي',h:'a',lv:2,att:78,plan:100,rdy:1,last:'التكوير: 15 – 29',c:'نيجيريا',tz:'−2 ساعة'},
  {id:4,n:'آدم خليل منصور',h:'b',lv:3,att:96,plan:100,last:'الجزء 3 · العُشر الأخير',c:'المملكة المتحدة',tz:'−3 ساعات',fin:1},
  {id:5,n:'معاذ فيصل القحطاني',h:'b',lv:3,att:64,plan:71,last:'الجزء 3 · العُشر 5',c:'السعودية',drop:1},
  {id:6,n:'حمزة عمر الدوري',h:'b',lv:2,att:88,plan:47,last:'الجزء 2 · العُشر 8',c:'ماليزيا',tz:'+5 ساعات'},
@@ -189,26 +195,29 @@ const STU=[
 const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 let S={};
 const sb='<div class="sb"><span>9:41</span><span>●●● 82%</span></div>';
-const tabbar=a=>`<nav class="tab" aria-label="التنقل">${[['الرئيسية','home',''],['طلابي','users','stu'],['المحادثات','chat',''],['حسابي','user','']].map(([l,i,k])=>`<span class="${k===a?'on':''}" ${k?`data-act="go" data-v="${k}" role="button" tabindex="0"`:''}>${I[i]}${l}</span>`).join('')}</nav>`;
-const tagsOf=s=>[s.fin?`<span class="s s-fin">${I.award}مرشح للختامي</span>`:'',s.req?`<span class="s s-req">${I.clip}طلب غياب مفتوح</span>`:'',s.drop?`<span class="s s-drop">${I.alert}منقطع</span>`:''].join('');
+const tabbar=a=>`<nav class="tab" aria-label="التنقل">${[['الرئيسية','home',''],['الإنجاز','chart','stu'],['المحادثات','chat',''],['حسابي','user','']].map(([l,i,k])=>`<span class="${k===a?'on':''}" ${k?`data-act="go" data-v="${k}" role="button" tabindex="0"`:''}>${I[i]}${l}</span>`).join('')}</nav>`;
+const tagsOf=s=>[s.rdy&&!s.fin?`<span class="s s-rdy">${I.flag}جاهز للترشيح</span>`:'',s.fin?`<span class="s s-fin">${I.award}مرشح للختامي</span>`:'',s.req?`<span class="s s-req">${I.clip}طلب غياب مفتوح</span>`:'',s.drop?`<span class="s s-drop">${I.alert}منقطع</span>`:''].join('');
 const HK=()=>S.one?['a']:S.many?['a','b','c','d','e']:['a','b'];
-const ALL=()=>STU.filter(s=>HK().includes(s.h)&&(!s.x||S.many));
+const rk=s=>s.rdy&&!s.fin?0:s.fin?1:2;
+const ALL=()=>STU.filter(s=>HK().includes(s.h)&&(!s.x||S.many)).sort((a,b)=>rk(a)-rk(b));
 const sub=(s,g)=>`${g?'':H[s.h].n+' · '}${H[s.h].rw} · المستوى ${s.lv}`;
-const cardOf=(s,g)=>`<button class="card st" data-act="open" data-v="${s.id}"><span class="row" style="width:100%"><span class="nm">${s.n}</span><span class="chev">${I.chev}</span></span><span class="sub">${sub(s,g)}</span><span class="mx"><span class="att"><span class="al">الحضور</span><span class="bar"><i style="width:${s.att}%"></i></span><b class="ltr">${s.att}%</b></span><span class="att"><span class="al">الإنجاز</span><span class="bar"><i style="width:${Math.min(s.plan,100)}%;background:var(--gold)"></i></span><b class="ltr">${s.plan}%</b></span></span>${tagsOf(s)?`<span class="tags">${tagsOf(s)}</span>`:''}</button>`;
+const cardOf=(s,g)=>`<button class="card st${s.rdy&&!s.fin?' rdy':''}" data-act="open" data-v="${s.id}"><span class="row" style="width:100%"><span class="nm">${s.n}</span><span class="chev">${I.chev}</span></span><span class="sub">${sub(s,g)}</span><span class="mx"><span class="att"><span class="al">الحضور</span><span class="bar"><i style="width:${s.att}%"></i></span><b class="ltr">${s.att}%</b></span><span class="att"><span class="al">الإنجاز</span><span class="bar"><i style="width:${Math.min(s.plan,100)}%;background:var(--gold)"></i></span><b class="ltr">${s.plan}%</b></span></span>${tagsOf(s)?`<span class="tags">${tagsOf(s)}</span>`:''}</button>`;
 const nH=n=>n===2?'حلقتان':n<11?n+' حلقات':n+' حلقة';
 const nS=n=>n===1?'طالب واحد':n===2?'طالبان':n<11?n+' طلاب':n+' طالبًا';
+const avg=(a,f)=>Math.round(a.reduce((x,s)=>x+s[f],0)/a.length);
+const sumOf=k=>{const a=ALL().filter(s=>s.h===k);return `<div class="hs" role="group" aria-label="ملخص ${H[k].n}"><div class="row between"><b>${H[k].n}</b><span>${nS(a.length)}</span></div><div class="hm"><div><span>متوسط الإنجاز</span><span class="row"><span class="bar"><i style="width:${avg(a,'plan')}%;background:var(--gold)"></i></span><b class="ltr">${avg(a,'plan')}%</b></span></div><div><span>متوسط الحضور</span><span class="row"><span class="bar"><i style="width:${avg(a,'att')}%"></i></span><b class="ltr">${avg(a,'att')}%</b></span></div></div></div>`};
 function students(){
  const q=S.q.trim(),src=ALL(),L=src.filter(s=>(S.f==='all'||s.h===S.f)&&(!q||s.n.includes(q))),multi=HK().length>1;
  let body;
  if(S.loading)body=[1,2,3,4].map(()=>'<div class="sk" style="height:118px"></div>').join('');
  else if(S.none)body=`<div class="empty"><span class="ill">${I.users}</span><b>لا يوجد طلاب في حلقاتك حاليًا</b>يظهر هنا طلاب الحلقات المسندة إليك في المقرأة.</div>`;
  else if(!L.length)body=`<div class="empty"><span class="ill">${I.search}</span><b>لا توجد نتائج</b>لا يوجد طالب باسم «${esc(q)}»${S.f!=='all'?' في '+H[S.f].n:''}.</div>`;
- else if(S.f==='all'&&multi)body=HK().map(k=>{const g=L.filter(s=>s.h===k);return g.length?`<div class="gh"><b>${H[k].n}</b><span>${nS(g.length)}</span></div>`+g.map(s=>cardOf(s,1)).join(''):''}).join('');
- else body=(multi?`<p class="cnt">${nS(L.length)}</p>`:'')+L.map(s=>cardOf(s,1)).join('');
+ else if(S.f==='all'&&multi)body=HK().map(k=>{const g=L.filter(s=>s.h===k);return g.length?sumOf(k)+g.map(s=>cardOf(s,1)).join(''):''}).join('');
+ else body=(q?`<p class="cnt">${nS(L.length)}</p>`:sumOf(S.f==='all'?HK()[0]:S.f))+L.map(s=>cardOf(s,1)).join('');
  const lbl=S.f==='all'?'كل الحلقات':H[S.f].n;
- const fb=(S.none||!multi)?(S.none?'':`<div class="fbar"><span class="one">${H.a.n} · ${nS(src.length)}</span></div>`):`<div class="fbar"><button class="fbtn ${S.f!=='all'?'on':''}" data-act="pick" aria-haspopup="dialog">${I.filter}<span>${lbl}</span>${I.down}</button>${S.f!=='all'?`<button class="fclr" data-act="f" data-v="all">عرض الكل</button>`:`<span class="fc">${nH(HK().length)} · ${nS(src.length)}</span>`}</div>`;
+ const fb=(S.none||!multi)?'':`<div class="fbar"><button class="fbtn ${S.f!=='all'?'on':''}" data-act="pick" aria-haspopup="dialog">${I.filter}<span>${lbl}</span>${I.down}</button>${S.f!=='all'?`<button class="fclr" data-act="f" data-v="all">عرض الكل</button>`:`<span class="fc">${nH(HK().length)} · ${nS(src.length)}</span>`}</div>`;
  const sheet=S.pick?`<div class="dim" data-act="cpick"><div class="sheet" role="dialog" aria-label="اختر الحلقة"><span class="grab"></span><h4>اختر الحلقة</h4><div class="opts">${[['all','كل الحلقات',nH(HK().length),src.length]].concat(HK().map(k=>[k,H[k].n,H[k].tm+' · '+H[k].rw,src.filter(s=>s.h===k).length])).map(([k,n,m,c])=>`<button class="opt" data-act="f" data-v="${k}" aria-pressed="${S.f===k}"><span class="ck">${S.f===k?I.ok:''}</span><span style="flex:1;text-align:start"><b>${n}</b><small>${m}</small></span><span class="oc">${c}</span></button>`).join('')}</div></div></div>`:'';
- return `<div class="screen">${sb}<div class="hd">${pat}<div class="row between"><h1 class="lt">طلابي</h1><span class="tg">مقرأة</span></div>
+ return `<div class="screen">${sb}<div class="hd">${pat}<div class="row between"><div class="row"><h1 class="lt">الإنجاز</h1><span class="tg">مقرأة</span></div><span class="bell" aria-label="الإشعارات · 3 جديدة">${I.bell}<i class="bdn">3</i></span></div>
  ${S.none?'':`<label class="search">${I.search}<input id="q" type="search" placeholder="البحث بالاسم" value="${esc(S.q)}" autocomplete="off" aria-label="البحث بالاسم">${S.q?`<button class="clr" data-act="clr" aria-label="مسح البحث">${I.x}</button>`:''}</label>`}</div>
  ${fb}<div class="scr">${body}</div>${tabbar('stu')}${sheet}</div>`;
 }
@@ -281,7 +290,7 @@ function profile(){
   <div class="sec">الشهادات الصادرة</div>${done?`<div class="card">${Array.from({length:done},(_,i)=>`<div class="ce"><span class="mini"><i></i><i style="width:36px"></i><i style="width:26px"></i></span><div class="t">شهادة اجتياز اختبار مرحلي<small>المستوى ${i+1} · ${i===done-1?'14 جمادى الأولى 1448':'9 ربيع الآخر 1448'}</small></div><button class="btn2" data-act="cert" data-v="${i+1}">عرض</button></div>`).join('')}</div>`:'<p class="note">لا توجد شهادات صادرة بعد.</p>'}`;}
  }
  const tzl=s.tz?`<span class="tz">${I.globe}${s.c} · توقيته: ${s.tz}</span>`:`<span class="tz">${I.globe}${s.c}</span>`;
- return `<div class="screen">${sb}<div class="hd ph">${pat}<div class="row between"><button class="back" data-act="go" data-v="stu" aria-label="رجوع إلى طلابي">${I.back}</button><span class="tg">مقرأة</span></div>
+ return `<div class="screen">${sb}<div class="hd ph">${pat}<div class="row between"><button class="back" data-act="go" data-v="stu" aria-label="رجوع إلى الإنجاز">${I.back}</button><span class="tg">مقرأة</span></div>
  <h2>${s.n}</h2><div class="l">${h.n}</div><div class="l">${h.pr} · ${h.br} · المستوى ${s.lv}</div><div class="row" style="flex-wrap:wrap;gap:6px;margin-top:4px"><span class="tg">رواية ${h.rw}</span>${tzl}</div></div>
  <div class="scr">${kp}${seg}${body}</div>${tabbar('stu')}${S.cert?certSheet(s,h):''}</div>`;
 }
@@ -293,15 +302,16 @@ document.getElementById('ph').addEventListener('input',e=>{if(e.target.id==='q')
 document.getElementById('ph').addEventListener('keydown',e=>{if((e.key==='Enter'||e.key===' ')&&e.target.matches('[role=button]')){e.preventDefault();e.target.click()}});
 const B={mon:'r',day:17,scr:'stu',pick:0,one:false,many:false,f:'all',q:'',loading:false,none:false,id:1,t:'t',fresh:false,cert:0};
 const SC=[
- ['طلابي — كل الحلقات',{},'تبويب «طلابي» بجانب «الرئيسية». في «كل الحلقات» يُجمَّع الطلاب تحت اسم كل حلقة. البطاقة: الاسم، ثم الرواية · المستوى، ثم الحضور، والوسوم عند وجودها فقط.'],
- ['طلابي — اختيار الحلقة',{pick:1},'زر واحد «كل الحلقات» يفتح ورقة بكل الحلقات: الاسم والموعد والرواية وعدد الطلاب. يتسع لأي عدد من الحلقات، بدل شرائح تمتد خارج الشاشة.'],
- ['طلابي — حلقة واحدة مختارة',{f:'b'},'الزر يأخذ اسم الحلقة ولونًا ممتلئًا، و«عرض الكل» يعيد القائمة كاملة. اسم الحلقة يُحذف من سطر البطاقة لأنه معروف.'],
- ['طلابي — معلم بخمس حلقات',{many:true},'في «كل الحلقات» يُجمَّع الطلاب تحت اسم كل حلقة بعنوان ثابت أثناء التمرير وعدد طلابها.'],
- ['طلابي — خمس حلقات · الاختيار',{many:true,pick:1},'الورقة تتمرر داخليًا مهما زاد عدد الحلقات.'],
- ['طلابي — معلم بحلقة واحدة',{one:true},'لا فلتر عند وجود حلقة واحدة؛ يظهر اسمها وعدد طلابها فقط.'],
- ['طلابي — لا توجد نتائج',{q:'خالد'},'نتيجة بحث فارغة، مع زر مسح داخل حقل البحث.'],
- ['طلابي — تحميل',{loading:true},'هيكل تحميل بنفس شكل البطاقات.'],
- ['طلابي — لا يوجد طلاب',{none:true},'معلم بلا طلاب مسكّنين في حلقاته.'],
+ ['1. حلقتان · ملخص لكل حلقة',{},'كل حلقة يسبقها ملخص بخلفية زيتونية فاتحة: الاسم وعدد الطلاب ومتوسط الإنجاز والحضور. «إبراهيم» عليه «جاهز للترشيح» بالذهبي، ويظهر أول حلقته.'],
+ ['2. الفلتر على حلقة واحدة',{f:'b'},'بعد اختيار حلقة من الفلتر يظهر ملخصها هي فقط أول القائمة، ثم طلابها.'],
+ ['3. معلم بحلقة واحدة',{one:true},'لا فلتر حلقات؛ الملخص أول ما في الشاشة بعد البحث. الطالب الجاهز للترشيح أول القائمة.'],
+ ['4. جاهز للترشيح بجانب مرشح للختامي',{f:'a'},'«جاهز للترشيح» (ذهبي ممتلئ وإطار ذهبي للكارت) مطلوب فيه إجراء من المعلم، و«مرشح للختامي» (أزرق هادئ) حالة فقط. أول ما يترشح الطالب يتبدّل الوسم.'],
+ ['الإنجاز — اختيار الحلقة',{pick:1},'زر واحد «كل الحلقات» يفتح ورقة بكل الحلقات: الاسم والموعد والرواية وعدد الطلاب. يتسع لأي عدد من الحلقات، بدل شرائح تمتد خارج الشاشة.'],
+ ['الإنجاز — معلم بخمس حلقات',{many:true},'في «كل الحلقات» يُجمَّع الطلاب تحت اسم كل حلقة بعنوان ثابت أثناء التمرير وعدد طلابها.'],
+ ['الإنجاز — خمس حلقات · الاختيار',{many:true,pick:1},'الورقة تتمرر داخليًا مهما زاد عدد الحلقات.'],
+ ['الإنجاز — لا توجد نتائج',{q:'خالد'},'نتيجة بحث فارغة، مع زر مسح داخل حقل البحث.'],
+ ['الإنجاز — تحميل',{loading:true},'هيكل تحميل بنفس شكل البطاقات.'],
+ ['الإنجاز — لا يوجد طلاب',{none:true},'معلم بلا طلاب مسكّنين في حلقاته.'],
  ['ملف الطالب — التسميع',{scr:'pro',id:1,t:'t'},'تقويم هجري للشهر كما في تطبيق الطالب: كل يوم دراسي ملوّن بحالة الحضور، واليوم المختار تظهر تحته تفاصيله: الحفظ والربط والمراجعة بمواضعها، والتقييم من 10. الأسهم تنقل بين الأشهر.'],
  ['ملف الطالب — تسميع يوم سابق',{scr:'pro',id:1,t:'t',mon:'j',day:7},'الشهر السابق، واليوم المختار 28 جمادى الآخرة.'],
  ['ملف الطالب — الحضور',{scr:'pro',id:1,t:'a'},'مخطط دائري بالنسبة وتوزيع الحالات، ثم سجل الحضور، ثم طلبات الغياب بحالاتها والفترة والسبب.'],
