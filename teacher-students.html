@@ -239,8 +239,7 @@ const tagsOf=s=>[s.rdy&&!s.fin?`<span class="s s-rdy">${I.flag}جاهز للتر
 const HK=()=>S.one?['a']:S.many?['a','b','c','d','e']:['a','b'];
 const rk=s=>s.rdy&&!s.fin?0:s.fin?1:2;
 const ALL=()=>STU.filter(s=>HK().includes(s.h)&&(!s.x||S.many)).sort((a,b)=>rk(a)-rk(b));
-const sub=(s,g)=>`${g?'':H[s.h].n+' · '}${H[s.h].rw} · المستوى ${s.lv}`;
-const cardOf=(s,g)=>`<button class="st${s.rdy&&!s.fin?' rdy':''}" data-act="open" data-v="${s.id}" aria-label="${s.n}، المستوى ${s.lv}، الإنجاز ${s.plan}%، الحضور ${s.att}%"><span class="sl"><span class="nm">${s.n}</span><span class="sub">المستوى ${s.lv}${tagsOf(s)?`<span class="tags">${tagsOf(s)}</span>`:''}</span></span><span class="mx"><span class="att"><span class="al">إنجاز</span><span class="bar"><i style="width:${Math.min(s.plan,100)}%;background:var(--gold)"></i></span><b class="ltr">${s.plan}%</b></span><span class="att"><span class="al">حضور</span><span class="bar"><i style="width:${s.att}%"></i></span><b class="ltr">${s.att}%</b></span></span><span class="chev">${I.chev}</span></button>`;
+const cardOf=(s,g)=>`<button class="st${s.rdy&&!s.fin?' rdy':''}" data-act="open" data-v="${s.id}" aria-label="${s.n}، ${H[s.h].br}، الإنجاز ${s.plan}%، الحضور ${s.att}%"><span class="sl"><span class="nm">${s.n}</span><span class="sub">${H[s.h].br}${tagsOf(s)?`<span class="tags">${tagsOf(s)}</span>`:''}</span></span><span class="mx"><span class="att"><span class="al">إنجاز</span><span class="bar"><i style="width:${Math.min(s.plan,100)}%;background:var(--gold)"></i></span><b class="ltr">${s.plan}%</b></span><span class="att"><span class="al">حضور</span><span class="bar"><i style="width:${s.att}%"></i></span><b class="ltr">${s.att}%</b></span></span><span class="chev">${I.chev}</span></button>`;
 const lst=a=>`<div class="card lst">${a.map(s=>cardOf(s,1)).join('')}</div>`;
 const nH=n=>n===2?'حلقتان':n<11?n+' حلقات':n+' حلقة';
 const nS=n=>n===1?'طالب واحد':n===2?'طالبان':n<11?n+' طلاب':n+' طالبًا';
@@ -335,7 +334,7 @@ function profile(){
  }
  const tzl=s.tz?`<span class="tz">${I.globe}${s.c} · توقيته: ${s.tz}</span>`:`<span class="tz">${I.globe}${s.c}</span>`;
  return `<div class="screen">${sb}<div class="hd ph">${pat}<div class="row between"><button class="back" data-act="go" data-v="stu" aria-label="رجوع إلى الإنجاز">${I.back}</button><span class="tg">مقرأة</span></div>
- <h2>${s.n}</h2><div class="l">${h.n}</div><div class="l">${h.pr} · ${h.br} · المستوى ${s.lv}</div><div class="row" style="flex-wrap:wrap;gap:6px;margin-top:4px"><span class="tg">رواية ${h.rw}</span>${tzl}</div></div>
+ <h2>${s.n}</h2><div class="l">${h.n}</div><div class="l">${h.pr} · ${h.br}</div><div class="row" style="flex-wrap:wrap;gap:6px;margin-top:4px"><span class="tg">رواية ${h.rw}</span>${tzl}</div></div>
  <div class="scr">${kp}${seg}${body}</div>${tabbar('stu')}${S.cert?certSheet(s,h):''}</div>`;
 }
 function certSheet(s,h){return `<div class="dim" data-act="close"><div class="sheet" role="dialog" aria-label="الشهادة"><span class="grab"></span><h4>شهادة إتمام البرنامج</h4><div class="cert"><div class="in"><span class="o">مقرأة النور الإلكترونية</span><span class="tt">شهادة إتمام البرنامج</span><span class="o" style="font-weight:400">تمنح الطالب</span><span class="n">${s.n}</span><span class="w">لإتمامه برنامج تصحيح التلاوة — فرع قصار السور بتقدير «ممتاز»</span></div><div class="ft"><span>NUR-1448-01${s.id}</span><span>20 ربيع الأول 1448</span></div></div><button class="cls" data-act="close">إغلاق</button></div></div>`}
